@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>NOVO Curățenie & Întreținere</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Layout: bandas a todo el ancho (azul profundo / blanco), contenido centrado a 1140px; amarillo solo para resaltar */
+:root{
+  --blue-900:#0b2a5b;
+  --blue-700:#1450a8;
+  --blue-500:#2f7be6;
+  --blue-50:#eef4fd;
+  --yellow:#ffc928;
+  --yellow-deep:#f2a900;
+  --white:#ffffff;
+  --ink:#13213a;
+  --muted:#55657f;
+  --line:#d9e3f2;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-script:"Caveat","Segoe Script","Brush Script MT",cursive;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--white);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.eyebrow{font-family:var(--f-display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.9rem;color:var(--blue-700)}
+.hl{color:var(--yellow-deep)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-family:var(--f-display);font-weight:700;font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;padding:.8em 1.4em;border-radius:10px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-yellow{background:var(--yellow);color:var(--blue-900);box-shadow:0 6px 0 var(--yellow-deep)}
+.btn-yellow:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--yellow-deep)}
+.btn-ghost{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08)}
+
+/* Header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--white)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--white);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blue-900)}
+.logo svg{flex:none}
+.logo b{font-family:var(--f-display);font-weight:800;font-size:2rem;letter-spacing:.02em;line-height:1}
+.logo small{display:block;font-size:.78rem;font-weight:600;color:var(--blue-700);line-height:1.1}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-weight:600;color:var(--ink)}
+.nav ul a:hover{color:var(--blue-700)}
+.nav .btn{font-size:1rem;padding:.6em 1.1em}
+@media (max-width:860px){.nav ul{display:none}}
+@media (max-width:420px){.nav .btn{display:none}}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 500px at 85% 0%,var(--blue-500) 0%,transparent 60%),linear-gradient(160deg,var(--blue-700),var(--blue-900));color:var(--white);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-block:64px 72px}
+.hero .eyebrow{color:var(--yellow)}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:800;text-transform:uppercase;margin:12px 0 10px}
+.slogan{font-family:var(--f-script);font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;color:#dce8fb}
+.slogan em{font-style:normal;color:var(--yellow)}
+.hero p.lead{max-width:34em;margin:20px 0 28px;color:#dce8fb}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px}
+.hero-card{min-width:0}
+
+/* Before / after slider */
+.ba{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);border:4px solid var(--white);background:#bcd6f5;user-select:none;touch-action:pan-y}
+.ba svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ba .before{clip-path:inset(0 calc(100% - var(--pos,50%)) 0 0)}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:4px;margin-left:-2px;background:var(--white);pointer-events:none}
+.ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--yellow);color:var(--blue-900);display:grid;place-items:center;font-weight:800;font-size:1.2rem;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ba .tag{position:absolute;bottom:14px;font-family:var(--f-display);font-weight:700;font-size:1.1rem;padding:.25em .8em;border-radius:8px;pointer-events:none}
+.ba .tag.l{left:14px;background:rgba(11,42,91,.85);color:var(--white)}
+.ba .tag.r{right:14px;background:var(--yellow);color:var(--blue-900)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-note{font-size:.85rem;color:#b9cdee;margin-top:10px;text-align:center}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-block:44px 52px}}
+
+/* Trust strip */
+.trust{background:var(--white);border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:28px}
+.trust div{display:flex;align-items:center;gap:12px;font-weight:600;line-height:1.25;min-width:0}
+.trust .ic{flex:none;width:46px;height:46px;border-radius:12px;background:var(--blue-50);display:grid;place-items:center;color:var(--blue-700)}
+@media (max-width:860px){.trust .wrap{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:440px){.trust .wrap{grid-template-columns:1fr}}
+
+/* Services */
+section.block{padding-block:80px}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.2rem);font-weight:800;text-transform:uppercase;color:var(--blue-900);margin-top:8px}
+.sec-head p{color:var(--muted);margin-top:12px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.svc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--white);display:flex;flex-direction:column;min-width:0}
+.svc-top{display:flex;align-items:center;gap:14px;padding:22px 26px;background:var(--blue-900);color:var(--white)}
+.svc-top .ic{width:50px;height:50px;border-radius:12px;background:var(--yellow);color:var(--blue-900);display:grid;place-items:center;flex:none}
+.svc-top h3{font-size:1.75rem;font-weight:800;text-transform:uppercase}
+.svc ul{list-style:none;margin:0;padding:12px 26px 24px}
+.svc li{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.svc li:last-child{border-bottom:0}
+.svc li svg{flex:none;margin-top:4px;color:var(--blue-500)}
+@media (max-width:860px){.services{grid-template-columns:1fr}}
+
+/* Banner */
+.banner{background:var(--yellow);color:var(--blue-900)}
+.banner .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding-block:44px}
+.banner h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;text-transform:uppercase}
+.banner h2 span{display:block;color:var(--blue-700)}
+.banner .btn{background:var(--blue-900);color:var(--white);box-shadow:0 6px 0 #06183a}
+.banner .btn:hover{transform:translateY(-2px)}
+
+/* Why us */
+.why{background:var(--blue-50)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-item{background:var(--white);border-radius:16px;padding:26px 22px;min-width:0}
+.why-item .ic{width:52px;height:52px;border-radius:14px;background:var(--blue-700);color:var(--white);display:grid;place-items:center;margin-bottom:16px}
+.why-item h3{font-size:1.45rem;font-weight:700;color:var(--blue-900);margin-bottom:6px}
+.why-item p{color:var(--muted);font-size:.97rem}
+@media (max-width:960px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.why-grid{grid-template-columns:1fr}}
+
+/* Contact */
+.contact{background:linear-gradient(160deg,var(--blue-900),var(--blue-700));color:var(--white)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact .eyebrow{color:var(--yellow)}
+.contact h2{font-size:clamp(2.1rem,4.4vw,3.2rem);font-weight:800;text-transform:uppercase;margin:8px 0 14px}
+.contact p{color:#dce8fb}
+.phone{display:flex;align-items:center;gap:14px;margin-top:28px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.phone .ic{width:48px;height:48px;border-radius:50%;background:var(--yellow);color:var(--blue-900);display:grid;place-items:center;flex:none}
+.phone b{display:block;font-family:var(--f-display);font-size:1.7rem;letter-spacing:.03em;user-select:all}
+.phone small{color:#b9cdee}
+form{background:var(--white);color:var(--ink);border-radius:18px;padding:28px;display:grid;gap:16px;min-width:0}
+form h3{font-size:1.6rem;color:var(--blue-900);text-transform:uppercase}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;font-size:1rem;padding:.7em .85em;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px rgba(47,123,230,.18)}
+textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{background:#e8f7ee;color:#165c32;border-radius:10px;padding:12px 14px;font-weight:600}
+@media (max-width:860px){.contact .wrap{grid-template-columns:1fr}}
+@media (max-width:480px){.row2{grid-template-columns:1fr}form{padding:22px}}
+
+footer{background:var(--blue-900);color:#b9cdee;border-top:4px solid var(--yellow)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-block:28px}
+footer .tag{font-family:var(--f-script);font-size:1.8rem;color:var(--white)}
+footer .tag em{font-style:normal;color:var(--yellow)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="NOVO Curățenie & Întreținere">
+      <svg width="46" height="40" viewBox="0 0 46 40" aria-hidden="true"><path d="M3 20 23 3l20 17" fill="none" stroke="#1450a8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 6v7" stroke="#1450a8" stroke-width="5" stroke-linecap="round"/><rect x="16" y="20" width="14" height="14" rx="1.5" fill="#ffc928"/><path d="M23 20v14M16 27h14" stroke="#0b2a5b" stroke-width="2.4"/></svg>
+      <span><b>NOVO</b><small>Curățenie &amp; Întreținere</small></span>
+    </a>
+    <ul>
+      <li><a href="#servicii">Servicii</a></li>
+      <li><a href="#de-ce-noi">De ce noi</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-yellow" href="#contact">Cere ofertă</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Curățenie interioară &amp; exterioară</span>
+        <h1>Tu ai nevoie de curățenie, <span class="hl" style="color:var(--yellow)">noi avem soluția!</span></h1>
+        <p class="slogan">Un spațiu curat, o viață mai <em>frumoasă!</em></p>
+        <p class="lead">De la curățenia generală a locuinței până la spălarea acoperișului și a pavajelor, echipa NOVO vine la tine acasă cu tot echipamentul necesar.</p>
+        <div class="actions">
+          <a class="btn btn-yellow" href="#contact">Programează acum</a>
+          <a class="btn btn-ghost" href="#servicii">Vezi serviciile</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="ba" id="ba" style="--pos:50%">
+          <!-- După -->
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <rect width="400" height="300" fill="#bfe0ff"/>
+            <circle cx="340" cy="52" r="26" fill="#ffe27a"/>
+            <rect y="230" width="400" height="70" fill="#5fb85a"/>
+            <polygon points="60,120 200,50 340,120" fill="#24324a"/>
+            <rect x="78" y="118" width="244" height="120" fill="#ffffff"/>
+            <rect x="78" y="168" width="244" height="6" fill="#e6eef8"/>
+            <rect x="100" y="132" width="40" height="28" fill="#2c3f5e"/><rect x="180" y="132" width="40" height="28" fill="#2c3f5e"/><rect x="260" y="132" width="40" height="28" fill="#2c3f5e"/>
+            <rect x="100" y="186" width="40" height="34" fill="#2c3f5e"/><rect x="183" y="184" width="34" height="54" fill="#24324a"/><rect x="260" y="186" width="40" height="34" fill="#2c3f5e"/>
+            <rect x="104" y="136" width="10" height="20" fill="#7fb4ff" opacity=".6"/><rect x="264" y="136" width="10" height="20" fill="#7fb4ff" opacity=".6"/>
+            <rect x="120" y="238" width="160" height="62" fill="#b9bfc9"/>
+            <ellipse cx="62" cy="236" rx="26" ry="16" fill="#3e8f3a"/><ellipse cx="340" cy="236" rx="26" ry="16" fill="#3e8f3a"/>
+            <g fill="#ffffff"><path d="M300 100l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M118 104l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+          </svg>
+          <!-- Înainte -->
+          <svg class="before" viewBox="0 0 400 300" aria-hidden="true">
+            <rect width="400" height="300" fill="#a9b9c9"/>
+            <circle cx="340" cy="52" r="26" fill="#d9d2a6"/>
+            <rect y="230" width="400" height="70" fill="#7f9152"/>
+            <polygon points="60,120 200,50 340,120" fill="#2e3a33"/>
+            <path d="M90 108l20-10M150 80l30-14M240 82l25 12" stroke="#5f7a3a" stroke-width="5" stroke-linecap="round"/>
+            <rect x="78" y="118" width="244" height="120" fill="#d8d0bd"/>
+            <g fill="#7d7a5b" opacity=".55"><ellipse cx="96" cy="150" rx="18" ry="30"/><ellipse cx="160" cy="210" rx="26" ry="22"/><ellipse cx="240" cy="160" rx="16" ry="34"/><ellipse cx="310" cy="210" rx="14" ry="26"/><ellipse cx="200" cy="125" rx="40" ry="8"/></g>
+            <rect x="100" y="132" width="40" height="28" fill="#4a5361"/><rect x="180" y="132" width="40" height="28" fill="#4a5361"/><rect x="260" y="132" width="40" height="28" fill="#4a5361"/>
+            <rect x="100" y="186" width="40" height="34" fill="#4a5361"/><rect x="183" y="184" width="34" height="54" fill="#3a3f45"/><rect x="260" y="186" width="40" height="34" fill="#4a5361"/>
+            <rect x="120" y="238" width="160" height="62" fill="#7b7867"/>
+            <g fill="#4d5a35" opacity=".7"><circle cx="140" cy="260" r="7"/><circle cx="190" cy="282" r="9"/><circle cx="250" cy="258" r="6"/></g>
+            <ellipse cx="62" cy="236" rx="30" ry="20" fill="#5d6e35"/><ellipse cx="340" cy="236" rx="30" ry="20" fill="#5d6e35"/>
+          </svg>
+          <div class="handle"></div>
+          <span class="tag l">Înainte</span>
+          <span class="tag r">După</span>
+          <input id="ba-range" type="range" min="0" max="100" value="50" aria-label="Compară înainte și după">
+        </div>
+        <p class="ba-note">Trage de cursor pentru a compara înainte și după</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>Seriozitate și profesionalism</div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Respectarea termenelor</div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5" fill="currentColor"/></svg></span>Prețuri corecte</div>
+      <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg></span>Deplasare la domiciliu</div>
+    </div>
+  </div>
+
+  <section class="block" id="servicii">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Ce facem</span>
+        <h2>Serviciile <span class="hl">noastre</span></h2>
+        <p>Ne ocupăm de casa ta pe dinăuntru și pe dinafară. Alege serviciul de care ai nevoie sau combină-le într-un singur pachet.</p>
+      </div>
+      <div class="services">
+        <article class="svc">
+          <div class="svc-top">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg></span>
+            <h3>Curățenie interioară</h3>
+          </div>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Curățenie generală în locuințe</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Curățenie după renovări și construcții</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Curățare geamuri și suprafețe</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Igienizare și întreținere</li>
+          </ul>
+        </article>
+        <article class="svc">
+          <div class="svc-top">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-7"/><path d="M12 15c-4.5 0-7-2.5-7-5.5S7.5 4 9 4c.8-1.3 1.8-2 3-2s2.2.7 3 2c1.5 0 4 2.5 4 5.5S16.5 15 12 15z"/></svg></span>
+            <h3>Curățenie exterioară</h3>
+          </div>
+          <ul>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Curățare curți și grădini</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Întreținere spații verzi</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Curățare fațade și pereți exteriori</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Spălare și curățare acoperișuri</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Curățare pavaje, dale și alei</li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Întreținerea spațiilor din jurul locuinței</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="wrap">
+      <h2>Tu ai nevoie de curățenie, <span>noi avem soluția!</span></h2>
+      <a class="btn" href="#contact">Cere o ofertă gratuită</a>
+    </div>
+  </section>
+
+  <section class="block why" id="de-ce-noi">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">De ce NOVO</span>
+        <h2>Calitate. Curățenie. <span class="hl">Încredere.</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Seriozitate și profesionalism</h3><p>Lucrăm atent, cu echipamente profesionale și produse potrivite fiecărei suprafețe.</p></div>
+        <div class="why-item"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Respectarea termenelor</h3><p>Venim la ora stabilită și terminăm lucrarea în timpul promis.</p></div>
+        <div class="why-item"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.5" fill="currentColor"/></svg></div><h3>Prețuri corecte</h3><p>Primești o ofertă clară înainte de începerea lucrării, fără costuri ascunse.</p></div>
+        <div class="why-item"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="13" height="10" rx="1"/><path d="M15 10h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><h3>Deplasare la domiciliu</h3><p>Venim cu duba echipată direct la adresa ta. Tu nu trebuie să pregătești nimic.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Contact</span>
+        <h2>Oferte și <span class="hl" style="color:var(--yellow)">programări</span></h2>
+        <p>Pentru oferte și programări, contactează-ne în privat sau telefonic. Spune-ne ce ai nevoie și revenim cu o ofertă cât mai repede.</p>
+        <div class="phone">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span>
+          <div><small>Sună-ne</small><b>07XX XXX XXX</b></div>
+        </div>
+      </div>
+      <form id="f" novalidate>
+        <h3>Cere o ofertă</h3>
+        <div class="row2">
+          <label for="nume">Nume<input id="nume" name="nume" autocomplete="name" required></label>
+          <label for="tel">Telefon<input id="tel" name="tel" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label for="serviciu">Serviciu
+          <select id="serviciu" name="serviciu">
+            <option>Curățenie generală în locuințe</option>
+            <option>Curățenie după renovări</option>
+            <option>Curățare geamuri și suprafețe</option>
+            <option>Curățare curți și grădini</option>
+            <option>Curățare fațade</option>
+            <option>Spălare acoperișuri</option>
+            <option>Curățare pavaje și alei</option>
+            <option>Altceva</option>
+          </select>
+        </label>
+        <label for="mesaj">Detalii<textarea id="mesaj" name="mesaj" placeholder="Ex: casă P+1, curățenie după renovare, zona..."></textarea></label>
+        <button class="btn btn-yellow" type="submit">Trimite cererea</button>
+        <p class="ok" id="ok" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="tag">Calitate. Curățenie. <em>Încredere.</em></span>
+    <span>© 2026 NOVO Curățenie &amp; Întreținere</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ba=document.getElementById('ba'),r=document.getElementById('ba-range');
+  r.addEventListener('input',function(){ba.style.setProperty('--pos',r.value+'%')});
+  var f=document.getElementById('f'),ok=document.getElementById('ok');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('nume'),t=document.getElementById('tel');
+    if(!n.value.trim()||!t.value.trim()){ok.hidden=false;ok.style.background='#fff4d6';ok.style.color='#7a5200';ok.textContent='Completează numele și telefonul ca să te putem contacta.';return;}
+    ok.hidden=false;ok.style.background='';ok.style.color='';
+    ok.textContent='Mulțumim, '+n.value.trim()+'! Formularul este o demonstrație: conectează-l la e-mail sau WhatsApp când publici site-ul.';
+  });
+})();
+</script>
+</body>
+</html>
