@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "novo-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "-d",
+        "novo-web"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "novo-rediseno",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "-d",
+        "novo-web-rediseno"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "novo-prueba",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8767",
+        "-d",
+        "novo-web-prueba-scroll"
+      ],
+      "port": 8767
+    }
+  ]
+}

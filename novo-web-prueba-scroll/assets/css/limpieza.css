@@ -1,0 +1,40 @@
+/* Prueba: un operario con una fregadora baja por la web y la limpia */
+:root{
+  --c-overall:#12466f; --c-overall-dark:#0b3352; --c-skin:#e7b089; --c-skin-shade:#cf956e;
+  --c-cap:#f59e0b; --c-cap-dark:#c97a06; --c-hair:#3a2a1e; --c-stripe:#f6d36b;
+  --c-machine:#0b3b60; --c-machine-dark:#072a45; --c-pad:#2a323c; --c-pad-dark:#1b2128;
+  --c-handle:#5b6672; --c-foam:#ffffff; --c-shadow:rgba(10,16,24,.28); --c-word:#f3f8ff;
+}
+.cleaner-layer{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+.cleaner{position:fixed;left:50%;top:0;z-index:71;width:190px;height:auto;pointer-events:none;filter:drop-shadow(0 6px 10px var(--c-shadow));transform:translate(-50%,var(--y,0px));will-change:transform}
+html:not(.can-clean) .cleaner,html:not(.can-clean) .cleaner-layer{display:none}
+
+/* The drawing */
+.cl-shadow{fill:var(--c-shadow)}
+.cl-pad{fill:var(--c-pad)} .cl-pad-rim{fill:var(--c-pad-dark)}
+.cl-body{fill:var(--c-machine)} .cl-body-dark{fill:var(--c-machine-dark)}
+.cl-stripe{fill:var(--c-cap)}
+.cl-word{fill:var(--c-word);font:800 13px/1 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:.02em}
+.cl-handle{stroke:var(--c-handle);stroke-width:5;stroke-linecap:round;fill:none}
+.cl-overall{fill:var(--c-overall)} .cl-overall-dark{fill:var(--c-overall-dark)}
+.cl-reflect{fill:var(--c-stripe)}
+.cl-skin{fill:var(--c-skin)} .cl-skin-shade{fill:var(--c-skin-shade)}
+.cl-hair{fill:var(--c-hair)}
+.cl-cap{fill:var(--c-cap)} .cl-cap-dark{fill:var(--c-cap-dark)}
+.cl-foam{fill:var(--c-foam)}
+
+/* Walking while the page scrolls */
+.cl-person,.cl-machine,.cl-foam-set{transform-box:fill-box;transform-origin:50% 100%}
+.cleaner.walking .cl-person{animation:cl-bob .42s ease-in-out infinite}
+.cleaner.walking .cl-arm-l{animation:cl-arm .42s ease-in-out infinite}
+.cleaner.walking .cl-arm-r{animation:cl-arm .42s ease-in-out infinite reverse}
+.cleaner.walking .cl-machine{animation:cl-buzz .12s linear infinite}
+.cleaner.walking .cl-foam-set{animation:cl-foam .5s ease-out infinite}
+.cl-arm-l,.cl-arm-r{transform-box:fill-box;transform-origin:50% 0}
+@keyframes cl-bob{50%{transform:translateY(-3px)}}
+@keyframes cl-arm{50%{transform:rotate(4deg)}}
+@keyframes cl-buzz{25%{transform:translateX(-1px)}75%{transform:translateX(1px)}}
+@keyframes cl-foam{0%{opacity:1;transform:scale(.9)}100%{opacity:.4;transform:scale(1.08)}}
+@media (max-width:640px){.cleaner{width:128px}}
+.mbar{z-index:80}
+@media (prefers-reduced-motion:reduce){.cleaner,.cleaner-layer{display:none}}
